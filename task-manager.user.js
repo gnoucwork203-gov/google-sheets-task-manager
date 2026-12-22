@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         GOOGLE SHEETS TASK FORM
 // @namespace    sheets-task-form
-// @version      5.0.0
+// @version      5.1.0
 // @description  Task popup for Google Sheets
 // @match        https://docs.google.com/spreadsheets/*
 
