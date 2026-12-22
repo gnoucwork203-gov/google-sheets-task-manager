@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         GOOGLE SHEETS TASK FORM
 // @namespace    sheets-task-form
-// @version      5.2.0
+// @version      5.2.1
 // @description  Task popup for Google Sheets
 // @match        https://docs.google.com/spreadsheets/*
 
@@ -156,6 +156,26 @@
 
     // 6. Tạo form
     const form = create('form', {}, popup);
+
+    // Ngăn Google Sheets xử lý sự kiện paste từ form
+    form.addEventListener('paste', event => {
+        event.stopPropagation();
+    }, true);
+
+    // Ngăn Google Sheets bắt các phím tắt khi đang nhập form
+    form.addEventListener('keydown', event => {
+        if (
+            (event.ctrlKey || event.metaKey) &&
+            ['v', 'c', 'x', 'a'].includes(event.key.toLowerCase())
+        ) {
+            event.stopPropagation();
+        }
+    }, true);
+
+    // Ngăn sự kiện bàn phím lan ra Google Sheets
+    form.addEventListener('keyup', event => {
+        event.stopPropagation();
+    }, true);
 
     function addField(labelText, name, type = 'text', options = []) {
     create('label', { text: labelText }, form);
