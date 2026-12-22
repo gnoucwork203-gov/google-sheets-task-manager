@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         GOOGLE SHEETS TASK FORM
 // @namespace    sheets-task-form
-// @version      5.1.1
+// @version      5.1.2
 // @description  Task popup for Google Sheets
 // @match        https://docs.google.com/spreadsheets/*
 
@@ -137,7 +137,7 @@
     const open = create('button', {
         id: 'open',
         type: 'button',
-        text: '＋ Nhập công việc v5.0.1'
+        text: 'Thêm công việc'
     });
 
     // 5. Tạo popup
@@ -201,8 +201,7 @@
     addField('Tổ', 'team', 'select', [
         'Đầu tư',
         'Tài chính',
-        'CĐS',
-        'Công thương'
+        'CĐS và Công thương'
     ]);
     
     addField('Độ khẩn', 'urgency', 'select', [
