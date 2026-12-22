@@ -2,9 +2,12 @@
 // ==UserScript==
 // @name         GOOGLE SHEETS TASK FORM
 // @namespace    sheets-task-form
-// @version      5.2.1
+// @version      5.2.3
 // @description  Task popup for Google Sheets
+
 // @match        https://docs.google.com/spreadsheets/*
+// @match        https://hanoiwork.hanoi.gov.vn/*
+// @match        https://quanlyvanban.hanoi.gov.vn/*
 
 // @downloadURL  https://raw.githubusercontent.com/gnoucwork203-gov/google-sheets-task-manager/main/task-manager.user.js
 // @updateURL    https://raw.githubusercontent.com/gnoucwork203-gov/google-sheets-task-manager/main/task-manager.user.js
