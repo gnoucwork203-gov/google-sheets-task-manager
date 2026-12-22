@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         GOOGLE SHEETS TASK FORM
 // @namespace    sheets-task-form
-// @version      5.1.0
+// @version      5.1.1
 // @description  Task popup for Google Sheets
 // @match        https://docs.google.com/spreadsheets/*
 
@@ -157,29 +157,28 @@
     // 6. Tạo form
     const form = create('form', {}, popup);
 
-    function addField(labelText, name, type = 'text') {
-        create('label', { text: labelText }, form);
+    function addField(labelText, name, type = 'text', options = []) {
+    create('label', { text: labelText }, form);
 
-        let input;
+    let input;
 
-        if (type === 'select') {
-            input = create('select', {
-                name,
-                required: ''
-            }, form);
+    if (type === 'select') {
+        input = create('select', {
+            name,
+            required: ''
+        }, form);
 
+        create('option', {
+            value: '',
+            text: '-- Vui lòng chọn --'
+        }, input);
+
+        options.forEach(value => {
             create('option', {
-                value: '',
-                text: '-- Chọn độ khẩn --'
+                value,
+                text: value
             }, input);
-
-            ['Thường', 'Hỏa tốc']
-                .forEach(value => {
-                    create('option', {
-                        value,
-                        text: value
-                    }, input);
-                });
+        });
 
         } else {
             input = create(
@@ -192,36 +191,49 @@
                 form
             );
         }
-
+    
         return input;
     }
 
+    // Các trường thông tin
     addField('Họ tên', 'name');
-    addField('Tổ', 'team');
-    addField('Độ khẩn', 'urgency', 'select');
+    
+    addField('Tổ', 'team', 'select', [
+        'Đầu tư',
+        'Tài chính',
+        'CĐS',
+        'Công thương'
+    ]);
+    
+    addField('Độ khẩn', 'urgency', 'select', [
+        'Thường',
+        'Hỏa tốc'
+    ]);
+    
     addField('Thời hạn', 'deadline', 'date');
+    
     addField('Nhiệm vụ', 'task', 'textarea');
-
-    create('button', {
-        id: 'send',
-        type: 'submit',
-        text: 'KIỂM TRA DỮ LIỆU'
-    }, form);
-
-    const status = create('p', {
-        id: 'status',
-        text: 'Sẵn sàng nhập dữ liệu.'
-    }, popup);
-
-    // 7. Sự kiện
-    open.addEventListener('click', () => {
-        popup.style.display = 'block';
-        console.log('[TASK 4.0] OPEN SUCCESS');
-    });
-
-    close.addEventListener('click', () => {
-        popup.style.display = 'none';
-    });
+    
+        create('button', {
+            id: 'send',
+            type: 'submit',
+            text: 'KIỂM TRA DỮ LIỆU'
+        }, form);
+    
+        const status = create('p', {
+            id: 'status',
+            text: 'Sẵn sàng nhập dữ liệu.'
+        }, popup);
+    
+        // 7. Sự kiện
+        open.addEventListener('click', () => {
+            popup.style.display = 'block';
+            console.log('[TASK 4.0] OPEN SUCCESS');
+        });
+    
+        close.addEventListener('click', () => {
+            popup.style.display = 'none';
+        });
 
 
 form.addEventListener('submit', event => {
