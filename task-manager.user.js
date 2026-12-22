@@ -137,7 +137,7 @@
     const open = create('button', {
         id: 'open',
         type: 'button',
-        text: '＋ Nhập công việc'
+        text: '＋ Nhập công việc v5.0.1'
     });
 
     // 5. Tạo popup
